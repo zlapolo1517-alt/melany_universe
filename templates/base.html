@@ -1,0 +1,37 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#21113f">
+<title>{% block title %}Melany's Universe{% endblock %}</title>
+<link rel="stylesheet" href="{% static 'css/estilo.css' %}">
+<script defer src="{% static 'js/efectos.js' %}"></script>
+{% block extra_head %}{% endblock %}
+</head>
+<body>
+<div class="stars" aria-hidden="true"></div>
+
+{% if user.is_authenticated %}
+<header class="topbar">
+<a class="brand" href="{% url 'inicio' %}">✦ MELANY'S UNIVERSE</a>
+<div style="display:flex;align-items:center;gap:12px;">
+  <span class="tiny-label" style="color:var(--pale);opacity:.85;">♥ {{ user.username }}</span>
+  <form method="post" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button class="logout" type="submit">Salir ↗</button>
+  </form>
+</div>
+</header>
+{% endif %}
+
+<main class="page-shell">
+{% block content %}{% endblock %}
+</main>
+
+<footer class="footer">hecho con cariño, para alguien especial ♡</footer>
+
+{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,62 @@
+(() => {
+  const board = document.getElementById("gameBoard");
+  if (!board) return;
+  const player = document.getElementById("player");
+  const falling = document.getElementById("falling");
+  const scoreEl = document.getElementById("score");
+  const timeEl = document.getElementById("time");
+  const message = document.getElementById("gameMessage");
+  const start = document.getElementById("startGame");
+  let x = 50, heartX = 50, heartY = 0, score = 0, time = 30, active = false;
+  let tick = null;
+  function draw() {
+    player.style.left = `calc(${x}% - 18px)`;
+    falling.style.left = `calc(${heartX}% - 12px)`;
+    falling.style.top = `${heartY}px`;
+  }
+  function move(key) {
+    if (!active) return;
+    if (key === "ArrowLeft" || key.toLowerCase() === "a") x = Math.max(5, x - 5);
+    if (key === "ArrowRight" || key.toLowerCase() === "d") x = Math.min(95, x + 5);
+    draw();
+  }
+  document.addEventListener("keydown", e => {
+    if (["ArrowLeft", "ArrowRight"].includes(e.key)) e.preventDefault();
+    move(e.key);
+  });
+  board.addEventListener("pointermove", e => {
+    if (!active) return;
+    const rect = board.getBoundingClientRect();
+    x = Math.max(5, Math.min(95, ((e.clientX - rect.left) / rect.width) * 100));
+    draw();
+  });
+  function finish() {
+    active = false; clearInterval(tick);
+    message.innerHTML = `<strong>¡Misión completada! 💗</strong><span>Reuniste ${score} corazones.</span><button class="primary-btn" onclick="location.reload()">Jugar otra vez</button>`;
+    message.hidden = false;
+  }
+  function step() {
+    heartY += 5;
+    const playerY = board.clientHeight - 55;
+    if (heartY > playerY && heartY < playerY + 35 && Math.abs(heartX - x) < 10) {
+      score++; scoreEl.textContent = score; heartY = -30; heartX = 8 + Math.random() * 84;
+    }
+    if (heartY > board.clientHeight) { heartY = -25; heartX = 8 + Math.random() * 84; }
+    draw();
+  }
+  start.addEventListener("click", () => {
+    score = 0; time = 30; x = 50; heartY = -25; heartX = 50; active = true;
+    scoreEl.textContent = score; timeEl.textContent = time; message.hidden = true; draw();
+    clearInterval(tick);
+    tick = setInterval(() => {
+      step();
+      if (time > 0 && Date.now() % 5 === 0) {} // el reloj se actualiza en el intervalo inferior
+    }, 45);
+    const clock = setInterval(() => {
+      if (!active) { clearInterval(clock); return; }
+      time--; timeEl.textContent = time;
+      if (time <= 0) { clearInterval(clock); finish(); }
+    }, 1000);
+  });
+  draw();
+})();

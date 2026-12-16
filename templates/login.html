@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Una entrada especial ♡{% endblock %}
+{% block content %}
+<section class="login-wrap">
+  <div class="pixel-moon">☾</div>
+  <div class="login-card glass">
+    <div class="tiny-label">✦ UN UNIVERSO TE ESPERA ✦</div>
+    <div class="pixel-cat">🐈‍⬛</div>
+    <h1>Hola, Melany <span class="pink">♡</span></h1>
+    <p class="muted">Hay un pequeño mundo que preparé para ti.</p>
+    {% if messages %}{% for message in messages %}<p class="error">{{ message }}</p>{% endfor %}{% endif %}
+    <form method="post" class="login-form">
+      {% csrf_token %}
+      <label for="username">Tu nombre</label>
+      <input id="username" name="username" value="Melany" autocomplete="username" required>
+      <label for="password">Tu contraseña secreta</label>
+      <input id="password" name="password" type="password" placeholder="Escribe la clave..." autocomplete="current-password" required>
+      <button class="primary-btn" type="submit">Entrar a nuestro mundo ✧</button>
+    </form>
+    <p class="micro">Pista: las estrellas guardan secretos.</p>
+  </div>
+  <div class="orbit orbit-one">✦</div><div class="orbit orbit-two">♡</div>
+</section>
+{% endblock %}

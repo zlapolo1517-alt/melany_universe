@@ -1,0 +1,220 @@
+﻿{% extends "base.html" %}
+{% load static %}
+{% block title %}Una carta para ti ♡{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'inicio' %}">← Volver al inicio</a>
+
+<div class="top-ring-bar" data-ring-widget>
+  <div class="top-ring-icon" data-ring-svg></div>
+  <div class="top-ring-info">
+    <span class="eyebrow">✦ ANILLO DE PLATA ✦</span>
+    <strong>PROGRESO: <span class="pink" data-ring-count>0 / 4</span></strong>
+    <div class="ring-shards-row compact">
+      <span class="ring-shard" data-ring-slot="1">I · CARTA</span>
+      <span class="ring-shard" data-ring-slot="2">II · JUEGO</span>
+      <span class="ring-shard" data-ring-slot="3">III · RECUERDOS</span>
+      <span class="ring-shard" data-ring-slot="4">IV · SORPRESA</span>
+    </div>
+  </div>
+</div>
+
+<section class="content-card">
+<span class="eyebrow">✦ SECCIÓN 01 // lo que siempre quise decirte ✦</span>
+<h1>Una carta para <span class="pink">ti</span></h1>
+<div class="letter-art">
+<img src="{% static 'img/gato-verde.svg' %}" alt="Gato espacial verde" style="width:52px;height:52px;object-fit:contain;">
+<span class="heart-art">💗</span>
+<span>🌙</span>
+</div>
+<article class="letter-paper" id="letterPaper">
+<p class="script-title">Para ti...</p>
+<p>la ver no soy bueno ni hablo .. ni escribiendo... pero soy bueno en esto escribiendo codigos y queria hacer te una sropresa la verdad sabes en verdad ayer y desde el inicio me hiciste muy feliz nunca pense que alguien llegara correspoder lo que sentia siempre estaba solo ... tirado en un paso donde mi propia desesperacion me invadia, sabes mi historia... y sabes todo mi lo que odio lo que no me gusta y eso me facina si y creeme si tiviera que dicer 100 cosas que amo de ti lo ariay es lo que are asi que vamos con la primera.
+1. Amo tu sonrisa.
+2. Amo la forma en que iluminas mis días.
+3. Amo tus ojos y cómo puedo perderme en ellos.
+4. Amo tu voz.
+5. Amo la manera en que dices mi nombre.( aun que ya no lo haz dicho mucho pero lo recuerdo y me hace feliz)
+6. Amo tus abrazos.
+7. Amo lo bonito que se siente estar cerca de ti.
+8. Amo tus besos.
+9. Amo tu forma de mirarme.
+10. Amo que seas tú.
+11. Amo tu personalidad.
+12. Amo tu manera de ser.
+13. Amo tus ocurrencias.
+14. Amo cuando te ríes sin poder parar.
+15. Amo tus pequeñas locuras.
+16. Amo tu sentido del humor.
+17. Amo cuando me cuentas cómo estuvo tu día.
+18. Amo escuchar tus historias.
+19. Amo tus mensajes.
+20. Amo cuando me dices que me quieres.
+21. Amo cómo puedes hacerme sonreír incluso en los días difíciles.
+22. Amo que seas una parte tan bonita de mi vida.
+23. Amo la tranquilidad que siento cuando estoy contigo.
+24. Amo poder ser yo mismo a tu lado.
+25. Amo que contigo los momentos sencillos sean especiales.
+26. Amo cada instante que compartimos.
+27. Amo nuestras conversaciones.
+28. Amo nuestras bromas.
+29. Amo nuestras pequeñas aventuras.
+30. Amo todos los recuerdos que estamos construyendo.
+31. Amo cómo te emocionas por las cosas que te gustan.
+32. Amo tus gustos.
+33. Amo tus sueños.
+34. Amo tus metas.
+35. Amo la dedicación que pones en lo que haces.
+36. Amo tu manera de pensar.
+37. Amo tu inteligencia.
+38. Amo tu creatividad.
+39. Amo tu sensibilidad.
+40. Amo tu corazón.
+41. Amo cuando te pones feliz.
+42. Amo cuando me buscas.
+43. Amo cuando quieres pasar tiempo conmigo.
+44. Amo cuando me cuentas algo que te emociona.
+45. Amo cuando compartes tus pensamientos conmigo.
+46. Amo que podamos aprender juntos.
+47. Amo descubrir cosas nuevas de ti.
+48. Amo cada detalle que te hace diferente.
+49. Amo tus gestos pequeños y enormes.
+50. Amo hasta esas cosas que quizá tú no notas de ti misma.
+51. Amo cómo haces que te extrañe incluso después de despedirnos.
+52. Amo pensar en ti durante el día.
+53. Amo imaginar nuestro futuro.
+54. Amo planear cosas contigo.
+55. Amo la ilusión de vivir muchas experiencias a tu lado.
+56. Amo que seas mi persona .
+57. Amo tenerte en mi vida.
+58. Amo poder llamarte mi novia.
+59. Amo nuestra historia.
+60. Amo que seas parte de mis recuerdos favoritos.
+61. Amo cuando me haces sentir querido.
+62. Amo cuando me das tu confianza.
+63. Amo que podamos apoyarnos.
+64. Amo aprender a comprenderte.
+65. Amo cuando superamos juntos los momentos complicados.
+66. Amo poder escucharte.
+67. Amo estar para ti.
+68. Amo cuidar de ti.
+69. Amo celebrar tus logros.
+70. Amo verte crecer y cumplir tus sueños.
+71. Amo tu cabello.
+72. Amo tus expresiones.
+73. Amo tu carita cuando estás feliz.
+74. Amo tu manera de caminar aun que sea muy cortante xd.
+75. Amo tu estilo.
+76. Amo cómo te ves cuando estás emocionada.
+77. Amo tus fotografías.
+78. Amo cada versión de ti.
+79. Amo tu belleza, tanto por fuera como por dentro.
+80. Amo que no necesites ser perfecta para ser maravillosa aun que tu no lo pienses.
+81. Amo que seas mi pensamiento bonito.
+82. Amo que puedas convertir un día normal en uno especial.
+83. Amo las ganas que me dan de ser mejor persona.
+84. Amo todo lo que aprendo contigo.
+85. Amo la conexión que tenemos.
+86. Amo nuestros momentos de silencio.
+87. Amo cuando simplemente estamos juntos sin necesitar nada más.
+88. Amo las sorpresas que me das.
+89. Amo cada detalle de nuestra relación.
+90. Amo la forma en que ocupas un lugar tan especial en mi corazón.
+91. Amo que seas tu y solo tu.
+92. Amo tu esencia aun que tu olor sea muy particular ajajaaja.
+93. Amo tu forma única de querer.
+94. Amo cada segundo que puedo compartir contigo.
+95. Amo que seas alguien con quien quiero seguir creando recuerdos.
+96. Amo tener razones para vivir gracias a ti.
+97. Amo que seas parte de mi presente.
+98. Amo la posibilidad de seguir eligiéndote cada día.
+99. Amo todo lo que eres, incluso aquello que todavía estoy descubriendo.
+100. Te amo porque eres tú, Melany, y no cambiaría la oportunidad de haberte encontrado por nada del mundo.
+</p>
+<p>Ojalá que al recorrer este universo encuentres una sonrisa, una sorpresa y un poquito de todo el cariño con el que fue hecho todo esto por que creeme que te amo mucho mas que todo esto.</p>
+<p class="signature">Con mucho cariño, tu conejo rojo ♡</p>
+<div id="letterEndSentinel" style="height:10px;width:100%;"></div>
+</article>
+
+<div class="ring-unlock-box" id="ringPromptBox" style="display:none;">
+  <span class="eyebrow">✦ LECTURA COMPLETADA ✦</span>
+  <h2>Un brillo plateado apareció al final de tu carta</h2>
+  <p class="muted" style="margin:8px 0 14px;">Has llegado hasta el final del mensaje. Reclama tu primer fragmento para iniciar el anillo de plata.</p>
+  <button class="primary-btn" id="collectFragmentBtn" type="button">✦ RECOGER FRAGMENTO</button>
+</div>
+
+<div class="achievement-box" id="achievementBox" data-ring-widget style="display:none;">
+  <div class="achievement-badge">★ LOGRO DESBLOQUEADO</div>
+  <h2 class="achievement-title">Primer Fragmento de Plata</h2>
+  <p class="achievement-desc">Obtuviste el primer fragmento del anillo de plata (<span data-ring-count>1 / 4</span>) al terminar de leer la carta.</p>
+  <div class="ring-preview">
+    <div data-ring-svg></div>
+    <div class="ring-shards-row">
+      <span class="ring-shard" data-ring-slot="1">I · CARTA</span>
+      <span class="ring-shard" data-ring-slot="2">II · JUEGO</span>
+      <span class="ring-shard" data-ring-slot="3">III · RECUERDOS</span>
+      <span class="ring-shard" data-ring-slot="4">IV · SORPRESA</span>
+    </div>
+  </div>
+</div>
+</section>
+
+<script src="{% static 'js/anillo.js' %}"></script>
+<script>
+(function () {
+  const ACHIEVEMENT_KEY = "melany_achievement_ring_1";
+  let triggered = false;
+
+  function initCartaRing() {
+    const sentinel = document.getElementById("letterEndSentinel");
+    const promptBox = document.getElementById("ringPromptBox");
+    const collectBtn = document.getElementById("collectFragmentBtn");
+    const achievementBox = document.getElementById("achievementBox");
+    if (!sentinel || !promptBox || !collectBtn || !achievementBox) return;
+
+    if (window.MelanyRing) {
+      window.MelanyRing.renderAll();
+    }
+
+    function showAchievement() {
+      if (window.MelanyRing) {
+        window.MelanyRing.unlockPart(1);
+      }
+      localStorage.setItem(ACHIEVEMENT_KEY, "unlocked");
+      promptBox.style.display = "none";
+      achievementBox.style.display = "block";
+    }
+
+    function revealButton() {
+      if (localStorage.getItem(ACHIEVEMENT_KEY) === "unlocked") {
+        showAchievement();
+        return;
+      }
+      if (triggered) return;
+      triggered = true;
+      promptBox.style.display = "block";
+    }
+
+    function checkScroll() {
+      const rect = sentinel.getBoundingClientRect();
+      const docEl = document.documentElement;
+      const scrollBottom = window.scrollY + window.innerHeight;
+      const docHeight = Math.max(document.body.scrollHeight, docEl.scrollHeight);
+      if (rect.top <= window.innerHeight + 80 || scrollBottom >= docHeight - 160) {
+        revealButton();
+      }
+    }
+
+    collectBtn.addEventListener("click", showAchievement);
+    window.addEventListener("scroll", checkScroll, { passive: true });
+    document.addEventListener("scroll", checkScroll, { passive: true, capture: true });
+    setTimeout(checkScroll, 300);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initCartaRing);
+  } else {
+    initCartaRing();
+  }
+})();
+</script>
+{% endblock %}

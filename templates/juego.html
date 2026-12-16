@@ -1,0 +1,103 @@
+﻿{% extends "base.html" %}
+{% load static %}
+{% block title %}Duelo: Piedra, Papel o Tijera ♡{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'inicio' %}">← Volver al inicio</a>
+
+<div class="top-ring-bar" data-ring-widget>
+  <div class="top-ring-icon" data-ring-svg></div>
+  <div class="top-ring-info">
+    <span class="eyebrow">✦ FRAGMENTOS REUNIDOS ✦</span>
+    <strong>LLEVAS: <span class="pink" data-ring-count>0 / 4</span> · JUEGO: <span id="gameFragmentStatus">POR DESBLOQUEAR</span></strong>
+    <div class="ring-shards-row compact">
+      <span class="ring-shard" data-ring-slot="1">I · CARTA</span>
+      <span class="ring-shard" data-ring-slot="2">II · JUEGO</span>
+      <span class="ring-shard" data-ring-slot="3">III · RECUERDOS</span>
+      <span class="ring-shard" data-ring-slot="4">IV · SORPRESA</span>
+    </div>
+  </div>
+</div>
+
+<section class="content-card rps-card">
+  <span class="eyebrow">✦ SECCIÓN 02 // DUELO RETRO ✦</span>
+  <h1>Gato Alien vs <span class="pink">NOVA</span></h1>
+  <p class="muted">Gana <strong>3 rondas</strong> de Piedra, Papel o Tijera contra el NOVA para desbloquear el segundo fragmento.</p>
+
+  <div class="rps-hud">
+    <span>TÚ (GATO ALIEN): <b id="playerWins">0</b> / 3</span>
+    <span>NOVA: <b id="rivalWins">0</b> / 3</span>
+    <span>EMPATES: <b id="drawsCount">0</b></span>
+  </div>
+
+  <div class="rps-stage">
+    <div class="rps-sky-stars" aria-hidden="true">
+      <span class="rps-star s1">✦</span>
+      <span class="rps-star s2">✧</span>
+      <span class="rps-star s3">✦</span>
+      <span class="rps-star s4">⋆</span>
+    </div>
+    <div class="rps-planet" aria-hidden="true">🪐</div>
+
+    <div class="rps-arena-horizontal">
+      <div class="rps-fighter">
+        <span class="rps-tag">GATO ALIEN</span>
+        <div class="rps-sprite-frame">
+          <img src="{% static 'img/gato-verde.svg' %}" alt="Gato alien" class="rps-sprite" id="playerSprite">
+        </div>
+        <div class="rps-pick-badge" id="playerPickBadge">?</div>
+      </div>
+
+      <div class="rps-vs-box">
+        <span class="rps-vs">VS</span>
+        <p class="rps-round-text" id="roundResultText">PULSA INICIAR DUELO PARA EMPEZAR</p>
+      </div>
+
+      <div class="rps-fighter">
+        <span class="rps-tag">NOVA</span>
+        <div class="rps-sprite-frame">
+          <img src="{% static 'img/conejo-rojo.svg' %}" alt="NOVA" class="rps-sprite" id="rivalSprite">
+        </div>
+        <div class="rps-pick-badge" id="rivalPickBadge">?</div>
+      </div>
+    </div>
+
+    <div class="rps-ground" aria-hidden="true"></div>
+  </div>
+
+  <div class="rps-controls" id="rpsControls">
+    <button class="primary-btn rps-btn" type="button" id="startMatchBtn">▶ INICIAR DUELO</button>
+    <button class="primary-btn rps-btn" type="button" data-move="piedra" disabled>🪨 PIEDRA</button>
+    <button class="primary-btn rps-btn" type="button" data-move="papel" disabled>📄 PAPEL</button>
+    <button class="primary-btn rps-btn" type="button" data-move="tijera" disabled>✂️ TIJERA</button>
+  </div>
+
+  <div class="rps-reset-row">
+    <button class="back-link" type="button" id="resetMatchBtn" style="display:none;cursor:pointer;background:transparent;">↻ JUGAR OTRA PARTIDA</button>
+  </div>
+
+  <div class="ring-unlock-box" id="gameFragmentPrompt" style="display:none;">
+    <span class="eyebrow">✦ PARTIDA TERMINADA · VICTORIA ✦</span>
+    <h2>¡Ganaste contra el NOVA!</h2>
+    <p class="muted" style="margin:8px 0 14px;">Completaste las 3 victorias del duelo. Pulsa el botón para recoger tu segundo fragmento.</p>
+    <button class="primary-btn" id="collectGameFragmentBtn" type="button">✦ RECOGER FRAGMENTO</button>
+  </div>
+
+  <div class="achievement-box" id="gameAchievementBox" data-ring-widget style="display:none;">
+    <div class="achievement-badge">★ LOGRO DESBLOQUEADO</div>
+    <h2 class="achievement-title">Segundo Fragmento Obtenido</h2>
+    <p class="achievement-desc">Ganaste el Piedra, Papel o Tijera al NOVA y sumaste el segundo fragmento (<span data-ring-count>2 / 4</span>).</p>
+    <div class="ring-preview">
+      <div data-ring-svg></div>
+      <div class="ring-shards-row">
+        <span class="ring-shard" data-ring-slot="1">I · CARTA</span>
+        <span class="ring-shard" data-ring-slot="2">II · JUEGO</span>
+        <span class="ring-shard" data-ring-slot="3">III · RECUERDOS</span>
+        <span class="ring-shard" data-ring-slot="4">IV · SORPRESA</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="{% static 'js/anillo.js' %}"></script>
+<script src="{% static 'js/juego.js' %}"></script>
+{% endblock %}

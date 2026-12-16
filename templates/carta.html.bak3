@@ -1,0 +1,84 @@
+﻿{% extends "base.html" %}
+{% load static %}
+{% block title %}Una carta para ti ♡{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'inicio' %}">← Volver al inicio</a>
+<section class="content-card">
+  <span class="eyebrow">✦ SECCIÓN 01 // MENSAJE ✦</span>
+  <h1>Una carta para <span class="pink">Melany</span></h1>
+  <div class="letter-art">
+    <img src="{% static 'img/gato-verde.svg' %}" alt="Gato espacial verde" style="width:52px;height:52px;object-fit:contain;">
+    <span class="heart-art">💗</span>
+    <span>🌙</span>
+  </div>
+  <article class="letter-paper" id="letterPaper">
+    <p class="script-title">Para Melany...</p>
+    <p>Quería crear un pequeño lugar que fuera solamente tuyo. Un rincón donde cada estrella, cada color y cada detalle te recuerde lo especial que eres.</p>
+    <p>Ojalá que al recorrer este universo encuentres una sonrisa, una sorpresa y un poquito de todo el cariño con el que fue hecho.</p>
+    <p class="signature">Con mucho cariño, siempre. ♡</p>
+  </article>
+
+  <div class="ring-unlock-box" id="ringUnlockBox" style="display:none;">
+    <span class="eyebrow">✦ RECOMPENSA DE LECTURA DESBLOQUEADA ✦</span>
+    <h2>Fragmento de anillo obtenido: <span class="pink">1 / 4</span></h2>
+    <div class="ring-preview">
+      <!-- Anillo pixelado dividido en 4 cuadrantes: arriba-izq activo, resto en espera -->
+      <svg class="ring-svg" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-label="Anillo dividido en 4 fragmentos">
+        <!-- Cuadrante 1 (Arriba-Izquierda: ACTIVO - Carta) -->
+        <rect x="6" y="4" width="5" height="2" fill="#ffe680"/>
+        <rect x="4" y="6" width="2" height="5" fill="#ffd24c"/>
+        <rect x="6" y="6" width="2" height="2" fill="#fff7cc"/>
+        <rect x="8" y="2" width="3" height="2" fill="#ff83c8"/>
+        <!-- Cuadrante 2 (Arriba-Derecha: Pendiente 2/4) -->
+        <rect x="13" y="4" width="5" height="2" fill="#ffffff28"/>
+        <rect x="18" y="6" width="2" height="5" fill="#ffffff28"/>
+        <!-- Cuadrante 3 (Abajo-Izquierda: Pendiente 3/4) -->
+        <rect x="4" y="13" width="2" height="5" fill="#ffffff28"/>
+        <rect x="6" y="18" width="5" height="2" fill="#ffffff28"/>
+        <!-- Cuadrante 4 (Abajo-Derecha: Pendiente 4/4) -->
+        <rect x="18" y="13" width="2" height="5" fill="#ffffff28"/>
+        <rect x="13" y="18" width="5" height="2" fill="#ffffff28"/>
+      </svg>
+      <div class="ring-shards-row">
+        <span class="ring-shard active">I · CARTA</span>
+        <span class="ring-shard">II · ???</span>
+        <span class="ring-shard">III · ???</span>
+        <span class="ring-shard">IV · ???</span>
+      </div>
+    </div>
+    <p class="muted" style="margin:8px 0 0;">Guardaste el primer cuarto del anillo. Aún faltan 3 fragmentos por descubrir en este universo.</p>
+  </div>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const paper = document.getElementById("letterPaper");
+  const unlockBox = document.getElementById("ringUnlockBox");
+  if (!paper || !unlockBox) return;
+
+  let unlocked = false;
+  function revealFragment() {
+    if (unlocked) return;
+    unlocked = true;
+    localStorage.setItem("melany_ring_part_1", "1");
+    unlockBox.style.display = "block";
+  }
+
+  // Si la carta cabe entera o ya se desplazó hasta el final, desbloquea el fragmento 1/4
+  function checkReadComplete() {
+    const rect = paper.getBoundingClientRect();
+    const docHeight = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+    const shortPage = docHeight <= window.innerHeight + 80;
+    const nearBottom = window.scrollY + window.innerHeight >= docHeight - 60;
+    const passedLetter = rect.bottom <= window.innerHeight + 40;
+
+    if (shortPage || nearBottom || passedLetter) {
+      revealFragment();
+    }
+  }
+
+  window.addEventListener("scroll", checkReadComplete, { passive: true });
+  setTimeout(checkReadComplete, 600);
+});
+</script>
+{% endblock %}

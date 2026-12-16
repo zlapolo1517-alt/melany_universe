@@ -1,0 +1,224 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}El teatro secreto ♡{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/animacion.css' %}">
+
+<a class="back-link" href="{% url 'inicio' %}">← Volver al universo</a>
+
+<div class="top-ring-bar" data-ring-widget>
+  <div class="top-ring-icon" data-ring-svg></div>
+  <div class="top-ring-info">
+    <span class="eyebrow">✦ FRAGMENTOS REUNIDOS ✦</span>
+    <strong>LLEVAS: <span class="pink" data-ring-count>0 / 4</span> · SORPRESA: <span id="surpriseFragmentStatus">POR DESBLOQUEAR</span></strong>
+    <div class="ring-shards-row compact">
+      <span class="ring-shard" data-ring-slot="1">I · CARTA</span>
+      <span class="ring-shard" data-ring-slot="2">II · JUEGO</span>
+      <span class="ring-shard" data-ring-slot="3">III · RECUERDOS</span>
+      <span class="ring-shard" data-ring-slot="4">IV · SORPRESA</span>
+    </div>
+  </div>
+</div>
+
+<section class="content-card surprise-page nova-theater-page">
+  <p class="eyebrow">TEATRO DE LAS ESTRELLAS // FUNCIÓN ESPECIAL</p>
+  <h1>El universo de <span class="pink">Nova</span> para Melany</h1>
+  <p class="nova-intro">Una pequeña historia, una canción y un universo entero para decirte cuánto te amo.</p>
+
+  <div class="nova-film" id="novaFilm" aria-live="polite">
+    <div class="film-sky">
+      <div class="film-moon"></div>
+      <div class="film-stars" aria-hidden="true">✦ · ✧ ⋆ ✦ · ✧ ⋆ ✦</div>
+
+      <!-- Constelación de Cáncer solo con estrellas -->
+      <div class="cancer-constellation" aria-hidden="true">
+        <span class="c-star s1">✦</span>
+        <span class="c-star s2">✧</span>
+        <span class="c-star s3">✦</span>
+        <span class="c-star s4">⋆</span>
+        <span class="c-star s5">✦</span>
+        <span class="c-star s6">✧</span>
+        <span class="c-star s7">✦</span>
+        <span class="c-star s8">⋆</span>
+        <span class="c-line l1"></span>
+        <span class="c-line l2"></span>
+        <span class="c-line l3"></span>
+        <span class="c-line l4"></span>
+        <span class="c-line l5"></span>
+      </div>
+
+      <div class="film-cloud cloud-one"></div>
+      <div class="film-cloud cloud-two"></div>
+      <div class="film-particles" id="filmParticles" aria-hidden="true"></div>
+    </div>
+
+    <div class="film-stage">
+      <div class="film-curtain curtain-left"></div>
+      <div class="film-curtain curtain-right"></div>
+      <div class="film-lights"></div>
+      <div class="film-platform"></div>
+
+      <!-- Personajes pixel -->
+      <div class="film-character film-rabbit" id="filmRabbit" aria-label="Nova · Conejito rojo">
+        <img src="{% static 'img/conejo-rojo.svg' %}" alt="Nova · Conejo rojo" width="96" height="96" draggable="false">
+      </div>
+      <div class="film-character film-cat" id="filmCat" aria-label="Melany · Gata verde espacial">
+        <img src="{% static 'img/gato-verde.svg' %}" alt="Melany · Gata verde" width="96" height="96" draggable="false">
+      </div>
+
+      <div class="film-rose" id="filmRose">🌹</div>
+      <div class="film-heart" id="filmHeart">💗</div>
+      <div class="film-sparkles" id="filmSparkles">✦ ✧ ⋆ ✧ ✦</div>
+    </div>
+
+    <div class="film-caption-wrap">
+      <span class="film-chapter" id="filmChapter">PRÓXIMAMENTE · UNA HISTORIA DE AMOR</span>
+      <p class="film-caption" id="filmCaption">En un universo lleno de estrellas, había alguien que todavía no sabía que su mundo estaba a punto de cambiar...</p>
+    </div>
+    <div class="film-progress"><span id="filmProgress"></span></div>
+  </div>
+
+  <div class="theater-controls">
+    <button class="primary-btn" id="revealButton" type="button">Levantar el telón ✨</button>
+    <button class="secondary-btn" id="replayButton" type="button" hidden>Volver a ver la historia ↻</button>
+    <p class="music-note" id="musicNote">♫ La música comenzará cuando inicie la función.</p>
+    <audio id="novaMusic" preload="auto" controls>
+      <source src="{% static 'audio/swing-fever-tonight.mp3' %}" type="audio/mpeg">
+      Tu navegador no puede reproducir este archivo de audio.
+    </audio>
+  </div>
+
+  <div id="surpriseMessage" class="surprise-message" hidden>
+    <h2>¡Esta función es para ti, Melany! ❤️</h2>
+    <p>De todos los universos posibles, Nova volvería a elegir aquel en el que pudo encontrarte a ti. Gracias por existir, por ser tú y por convertir tantos momentos normales en recuerdos extraordinarios.</p>
+    <div class="pixel-bouquet">
+      <img src="{% static 'img/conejo-rojo.svg' %}" alt="" width="48" height="48">
+      <span>💗</span>
+      <img src="{% static 'img/gato-verde.svg' %}" alt="" width="48" height="48">
+    </div>
+    <p class="nova-final-line">«Mi lugar favorito no está en un mapa: está donde puedo compartir un pedacito de vida contigo».</p>
+
+    <div class="ring-unlock-box" id="surpriseFragmentPrompt">
+      <span class="eyebrow">✦ ÚLTIMO ACTO // FRAGMENTO IV ✦</span>
+      <h2>Nova tiene tu cuarto fragmento</h2>
+      <p class="muted" style="margin:8px 0 14px;">Pulsa el botón para recoger el cuarto fragmento y completar el recorrido.</p>
+      <button class="primary-btn" id="collectSurpriseFragmentBtn" type="button">✦ RECOGER 4.º FRAGMENTO</button>
+    </div>
+
+    <div class="proposal-trigger-box" id="proposalTriggerBox" style="display:none;">
+      <p class="muted" style="margin:0 0 12px;">Reuniste los 4 fragmentos... Nova quiere decirte algo desde el fondo del corazón.</p>
+      <button class="primary-btn" id="openProposalBtn" type="button">💍 ABRIR LA PROMESA DE NOVA</button>
+    </div>
+  </div>
+
+  <div class="proposal-card" id="proposalCard" style="display:none;">
+    <span class="eyebrow">✦ ACTO FINAL // ANILLO DE COMPROMISO ✦</span>
+    <h2>Melany, en unos años quiero casarme contigo</h2>
+    <div class="proposal-ring-stage" aria-hidden="true">
+      <div class="proposal-ring-gem">💎</div>
+      <div class="proposal-ring-band">💍</div>
+    </div>
+    <p class="proposal-vow">
+      en unos años quiero que las cosas  tenga un nuevo capitulo en el que tu yyo podamos tener un nuevo capitulo en el que tu y yo podamos tener una vida juntos y formar una familia y quiero que seas mi esposa y que me acompañes en este viaje de la vida y quiero que seas mi compañera de vida y quiero que seas mi mejor amiga y quiero que seas mi confidente y quiero que seas mi todo y quiero que seas mi amor eterno.
+    <div class="proposal-footer-note">tal vez si lees esto no tanga el anillo pero te ... te quieres casar conmigo y no es una broma preguntale al nova de la vida real.</div>
+  </div>
+
+  <div class="achievement-box" id="surpriseAchievementBox" data-ring-widget style="display:none;">
+    <div class="achievement-badge">★ LOGRO FINAL DESBLOQUEADO</div>
+    <h2 class="achievement-title">Cuarto Fragmento Obtenido</h2>
+    <p class="achievement-desc">Abriste el telón del teatro de Nova y reuniste el cuarto fragmento (<span data-ring-count>4 / 4</span>).</p>
+    <div class="ring-preview">
+      <div data-ring-svg></div>
+      <div class="ring-shards-row">
+        <span class="ring-shard" data-ring-slot="1">I · CARTA</span>
+        <span class="ring-shard" data-ring-slot="2">II · JUEGO</span>
+        <span class="ring-shard" data-ring-slot="3">III · RECUERDOS</span>
+        <span class="ring-shard" data-ring-slot="4">IV · SORPRESA</span>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/anillo.js' %}"></script>
+<script src="{% static 'js/animacion.js' %}"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const ACHIEVEMENT_KEY = "melany_achievement_ring_4";
+  const surpriseMessage = document.getElementById("surpriseMessage");
+  const promptBox = document.getElementById("surpriseFragmentPrompt");
+  const collectBtn = document.getElementById("collectSurpriseFragmentBtn");
+  const proposalTriggerBox = document.getElementById("proposalTriggerBox");
+  const openProposalBtn = document.getElementById("openProposalBtn");
+  const proposalCard = document.getElementById("proposalCard");
+  const achievementBox = document.getElementById("surpriseAchievementBox");
+  const statusEl = document.getElementById("surpriseFragmentStatus");
+
+  function hasAllFourParts() {
+    const parts = window.MelanyRing && typeof window.MelanyRing.getParts === "function"
+      ? window.MelanyRing.getParts()
+      : [];
+    return [1, 2, 3, 4].every((n) => parts.includes(n));
+  }
+
+  function refreshProposalVisibility() {
+    if (!proposalTriggerBox) return;
+    const msgVisible = surpriseMessage && !surpriseMessage.hidden;
+    proposalTriggerBox.style.display = (hasAllFourParts() && msgVisible) ? "block" : "none";
+  }
+
+  function syncSurpriseStatus() {
+    const unlocked = localStorage.getItem(ACHIEVEMENT_KEY) === "unlocked" ||
+      (window.MelanyRing && window.MelanyRing.getParts().includes(4));
+
+    if (statusEl) {
+      statusEl.textContent = unlocked ? "DESBLOQUEADO" : "POR DESBLOQUEAR";
+      statusEl.classList.toggle("pink", Boolean(unlocked));
+    }
+
+    if (unlocked) {
+      if (promptBox) promptBox.style.display = "none";
+      if (achievementBox) achievementBox.style.display = "block";
+    }
+
+    refreshProposalVisibility();
+  }
+
+  if (collectBtn) {
+    collectBtn.addEventListener("click", () => {
+      if (window.MelanyRing) {
+        window.MelanyRing.unlockPart(4);
+      }
+      localStorage.setItem(ACHIEVEMENT_KEY, "unlocked");
+      if (window.MelanyRing) {
+        window.MelanyRing.renderAll();
+      }
+      syncSurpriseStatus();
+    });
+  }
+
+  if (openProposalBtn && proposalCard) {
+    openProposalBtn.addEventListener("click", () => {
+      proposalCard.style.display = "block";
+      openProposalBtn.textContent = "♡ PROMESA REVELADA ♡";
+      openProposalBtn.disabled = true;
+      proposalCard.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  }
+
+  if (surpriseMessage) {
+    const observer = new MutationObserver(() => {
+      refreshProposalVisibility();
+    });
+    observer.observe(surpriseMessage, { attributes: true, attributeFilter: ["hidden"] });
+  }
+
+  if (window.MelanyRing) {
+    window.MelanyRing.renderAll();
+  }
+  syncSurpriseStatus();
+});
+</script>
+{% endblock %}

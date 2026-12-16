@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Nuestros recuerdos ♡{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'inicio' %}">← Volver al inicio</a>
+
+<div class="top-ring-bar" data-ring-widget>
+  <div class="top-ring-icon" data-ring-svg></div>
+  <div class="top-ring-info">
+    <span class="eyebrow">✦ FRAGMENTOS REUNIDOS ✦</span>
+    <strong>LLEVAS: <span class="pink" data-ring-count>0 / 4</span> · RECUERDOS: <span id="memoriesFragmentStatus">POR DESBLOQUEAR</span></strong>
+    <div class="ring-shards-row compact">
+      <span class="ring-shard" data-ring-slot="1">I · CARTA</span>
+      <span class="ring-shard" data-ring-slot="2">II · JUEGO</span>
+      <span class="ring-shard" data-ring-slot="3">III · RECUERDOS</span>
+      <span class="ring-shard" data-ring-slot="4">IV · SORPRESA</span>
+    </div>
+  </div>
+</div>
+
+<section class="content-card">
+  <span class="eyebrow">✦ SECCIÓN 03 // MOMENTOS GUARDADOS ✦</span>
+  <h1>Nuestros <span class="pink">recuerdos</span></h1>
+  <p class="muted">Cada foto guarda un pedacito de lo bonito que hemos vivido juntos.</p>
+
+  <div class="memory-grid">
+    <article class="memory-slot">
+      <img src="{% static 'img/recuerdos/IMG_20261107_121127.jpg' %}" alt="Recuerdo 01" class="memory-photo">
+      <b>RECUERDO 01</b>
+      <small>7 de noviembre de 2026</small>
+    </article>
+
+    <article class="memory-slot">
+      <img src="{% static 'img/recuerdos/IMG_20261025_133534.jpg' %}" alt="Recuerdo 02" class="memory-photo">
+      <b>RECUERDO 02</b>
+      <small>pizza</small>
+    </article>
+
+    <article class="memory-slot">
+      <img src="{% static 'img/recuerdos/IMG_20261025_104505.jpg' %}" alt="Recuerdo 03" class="memory-photo">
+      <b>RECUERDO 03</b>
+      <small>Paseo en el museo</small>
+    </article>
+
+    <article class="memory-slot">
+      <img src="{% static 'img/recuerdos/IMG_20261023_153157.jpg' %}" alt="Recuerdo 04" class="memory-photo">
+      <b>RECUERDO 04</b>
+      <small>Tarde de muertos </small>
+    </article>
+
+    <article class="memory-slot">
+      <img src="{% static 'img/recuerdos/IMG_20261023_153006.jpg' %}" alt="Recuerdo 05" class="memory-photo">
+      <b>RECUERDO 05</b>
+      <small>Un instante único</small>
+    </article>
+
+    <article class="memory-slot">
+      <img src="{% static 'img/recuerdos/IMG_20261023_152859.jpg' %}" alt="Recuerdo 06" class="memory-photo">
+      <b>RECUERDO 06</b>
+      <small>lo mas lindo bajo el sol</small>
+    </article>
+
+    <article class="memory-slot">
+      <img src="{% static 'img/recuerdos/IMG_20261023_152850.jpg' %}" alt="Recuerdo 07" class="memory-photo">
+      <b>RECUERDO 07</b>
+      <small>Entre flores la son risa mas unica <3</small>
+    </article>
+
+    <article class="memory-slot">
+      <img src="{% static 'img/recuerdos/IMG_20261023_124500.jpg' %}" alt="Recuerdo 08" class="memory-photo">
+      <b>RECUERDO 08</b>
+      <small>tacoooooos</small>
+    </article>
+
+    <article class="memory-slot">
+      <img src="{% static 'img/recuerdos/IMG_20261017_152407.jpg' %}" alt="Recuerdo 09" class="memory-photo">
+      <b>RECUERDO 09</b>
+      <small>la primera promeza </small>
+    </article>
+
+    <article class="memory-slot">
+      <img src="{% static 'img/recuerdos/IMG_20261121_103941.jpg' %}" alt="Recuerdo 10" class="memory-photo">
+      <b>RECUERDO 10</b>
+      <small>dia libre</small>
+    </article>
+  </div>
+
+  <div class="ring-unlock-box" id="memoriesFragmentPrompt">
+    <span class="eyebrow">✦ ÁLBUM COMPLETADO ✦</span>
+    <h2>Guardaste los recuerdos de este rincón</h2>
+    <p class="muted" style="margin:8px 0 14px;">Pulsa el botón para recoger tu tercer fragmento.</p>
+    <button class="primary-btn" id="collectMemoriesFragmentBtn" type="button">✦ RECOGER FRAGMENTO</button>
+  </div>
+
+  <div class="achievement-box" id="memoriesAchievementBox" data-ring-widget style="display:none;">
+    <div class="achievement-badge">★ LOGRO DESBLOQUEADO</div>
+    <h2 class="achievement-title">Tercer Fragmento Obtenido</h2>
+    <p class="achievement-desc">Recorriste nuestros recuerdos y sumaste el tercer fragmento (<span data-ring-count>3 / 4</span>).</p>
+    <div class="ring-preview">
+      <div data-ring-svg></div>
+      <div class="ring-shards-row">
+        <span class="ring-shard" data-ring-slot="1">I · CARTA</span>
+        <span class="ring-shard" data-ring-slot="2">II · JUEGO</span>
+        <span class="ring-shard" data-ring-slot="3">III · RECUERDOS</span>
+        <span class="ring-shard" data-ring-slot="4">IV · SORPRESA</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="{% static 'js/anillo.js' %}"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const ACHIEVEMENT_KEY = "melany_achievement_ring_3";
+  const promptBox = document.getElementById("memoriesFragmentPrompt");
+  const collectBtn = document.getElementById("collectMemoriesFragmentBtn");
+  const achievementBox = document.getElementById("memoriesAchievementBox");
+  const statusEl = document.getElementById("memoriesFragmentStatus");
+
+  function syncStatus() {
+    const unlocked = localStorage.getItem(ACHIEVEMENT_KEY) === "unlocked" ||
+      (window.MelanyRing && window.MelanyRing.getParts().includes(3));
+    if (statusEl) {
+      statusEl.textContent = unlocked ? "DESBLOQUEADO" : "POR DESBLOQUEAR";
+      statusEl.classList.toggle("pink", Boolean(unlocked));
+    }
+    if (unlocked) {
+      if (promptBox) promptBox.style.display = "none";
+      if (achievementBox) achievementBox.style.display = "block";
+    }
+  }
+
+  if (collectBtn) {
+    collectBtn.addEventListener("click", () => {
+      if (window.MelanyRing) {
+        window.MelanyRing.unlockPart(3);
+      }
+      localStorage.setItem(ACHIEVEMENT_KEY, "unlocked");
+      syncStatus();
+    });
+  }
+
+  if (window.MelanyRing) {
+    window.MelanyRing.renderAll();
+  }
+  syncStatus();
+});
+</script>
+{% endblock %}

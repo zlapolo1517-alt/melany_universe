@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Misión: corazones espaciales{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'inicio' %}">← Volver al universo</a>
+<section class="content-card game-page">
+  <p class="eyebrow">ARCADE // PLANETA MIAU</p><h1>Misión: atrapa corazones</h1>
+  <p class="muted">Mueve al gatito con las flechas o A / D. ¡Atrapa los corazones!</p>
+  <div class="game-hud"><span>♥ Puntos: <b id="score">0</b></span><span>Tiempo: <b id="time">30</b>s</span></div>
+  <div class="game-board" id="gameBoard" tabindex="0" aria-label="Área del juego">
+    <div class="game-star star-a">✦</div><div class="game-star star-b">✧</div>
+    <div id="player" class="player">🐱</div>
+    <div id="falling" class="falling">💗</div>
+    <div id="gameMessage" class="game-message"><strong>¿Lista para jugar?</strong><button id="startGame" class="primary-btn">Comenzar partida</button></div>
+  </div>
+  <p class="micro">Consejo: haz clic dentro del juego y usa ← → o A / D.</p>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/juego.js' %}"></script>{% endblock %}
